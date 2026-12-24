@@ -74,9 +74,10 @@
         document.getElementById('result').innerText = "Думаю...";
 
         const prompt = "Ты репетитор. Реши задание на фото и напиши ТОЛЬКО точный правильный ответ без вступлений. Пиши простым текстом без символов $, \\frac, звездочек ** и решеток ###. Дроби через слэш (3/m), степени через ^ (x^2).";
+        const url = "https://googleapis.com" + encodeURIComponent(apiKey);
 
         try {
-          const response = await fetch(`https://googleapis.com{apiKey}`, {
+          const response = await fetch(url, {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify({
